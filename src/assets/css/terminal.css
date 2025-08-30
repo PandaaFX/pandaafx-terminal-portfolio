@@ -1,0 +1,482 @@
+:root {
+  --bg-color: #0c0c0c;
+  --text-color: #00ff00;
+  --text-color-dim: #00aa00;
+  --cursor-color: #00ff00;
+  --error-color: #ff0000;
+  --header-color: #00aaaa;
+  --prompt-color: #ffaa00;
+  --loading-color: #33ff33;
+  --font-family: "Courier Prime", "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-family);
+  line-height: 1.6;
+  font-size: 16px;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.terminal {
+  padding: 20px;
+  width: 100%;
+  height: 100vh;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  display: flex;
+  flex-direction: column;
+}
+
+.terminal-header {
+  color: var(--header-color);
+  margin-bottom: 20px;
+  white-space: pre;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.terminal-content {
+  margin-bottom: 20px;
+}
+
+.terminal-prompt {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.prompt-symbol {
+  color: var(--prompt-color);
+  margin-right: 8px;
+  font-weight: bold;
+}
+
+.terminal-input-wrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  position: relative;
+}
+
+.terminal-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-color);
+  font-family: var(--font-family);
+  font-size: 1rem;
+  width: 100%;
+  padding: 0;
+  caret-color: transparent;
+  color-scheme: dark;
+}
+
+.terminal-output {
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+.output-line {
+  margin: 2px 0;
+  word-break: break-word;
+}
+
+.error-message {
+  color: var(--error-color);
+}
+
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 16px;
+  background-color: var(--cursor-color);
+  opacity: 1;
+  animation: blink 1s step-start infinite;
+  position: absolute;
+  left: 0;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.command-history {
+  display: none;
+}
+
+.ascii-art {
+  color: var(--header-color);
+  white-space: pre;
+  line-height: 1.2;
+  font-size: 1rem;
+  margin-bottom: 20px;
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+  letter-spacing: normal;
+}
+
+@media (max-width: 768px) {
+  .ascii-art {
+    font-size: 0.5rem;
+  }
+}
+
+.system-info {
+  margin-bottom: 20px;
+  color: var(--text-color-dim);
+}
+
+@media (min-width: 768px) {
+  .terminal {
+    padding: 30px;
+    font-size: 18px;
+  }
+
+  .terminal-header,
+  .ascii-art {
+    font-size: 1.2rem;
+  }
+
+  .terminal-input {
+    font-size: 1.1rem;
+  }
+}
+
+.typing-animation {
+  overflow: hidden;
+  white-space: nowrap;
+
+  animation: typing 3.5s steps(40, end);
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.boot-sequence {
+  opacity: 1;
+  color: var(--text-color);
+  font-family: var(--font-family);
+  line-height: 1.4;
+}
+
+.boot-sequence .output-line {
+  position: relative;
+  padding-left: 3px;
+  margin-bottom: 6px;
+  opacity: 0;
+  animation: terminalFadeIn 0.2s ease-in forwards;
+}
+
+@keyframes terminalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.boot-fade-out {
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.terminal-fade-in {
+  opacity: 0;
+  animation: terminalFadeIn 0.5s 0.1s forwards;
+}
+
+.output-line.command {
+  color: var(--prompt-color);
+  font-weight: bold;
+}
+
+.boot-sequence .system-type {
+  color: var(--text-color-dim);
+  font-weight: bold;
+}
+
+.loading-indicator {
+  display: inline-block;
+  margin-right: 8px;
+  animation: loadingDots 1s infinite steps(4);
+}
+
+@keyframes loadingDots {
+  0% {
+    content: "";
+  }
+  25% {
+    content: ".";
+  }
+  50% {
+    content: "..";
+  }
+  75% {
+    content: "...";
+  }
+  100% {
+    content: "";
+  }
+}
+
+.progress-container {
+  width: 100%;
+  height: 4px;
+  margin: 12px 0;
+  background-color: rgba(0, 170, 0, 0.2);
+  position: relative;
+}
+
+@keyframes progress {
+  0% {
+    width: 0;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.progress-bar {
+  height: 100%;
+  background-color: var(--loading-color);
+  width: 0;
+  animation: progress 1.5s ease forwards;
+}
+
+.success-message {
+  color: var(--loading-color);
+  animation: blinkOnce 0.5s ease-in-out;
+}
+
+@keyframes blinkOnce {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.warning-message {
+  color: #ff9900;
+  font-weight: bold;
+}
+
+.boot-complete {
+  color: var(--header-color);
+  margin-top: 20px;
+  opacity: 0;
+  animation: fadeInUp 0.5s 0.2s forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scroll-anchor {
+  height: 1px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.typing-text {
+  position: relative;
+  display: inline-block;
+}
+
+.typing-text.with-cursor::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 16px;
+  background-color: var(--cursor-color);
+  margin-left: 2px;
+  animation: typingCursor 0.8s step-start infinite;
+  vertical-align: middle;
+}
+
+@keyframes typingCursor {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.terminal::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(transparent 50%, rgba(0, 255, 0, 0.02) 50%);
+  background-size: 100% 4px;
+  z-index: 1;
+  pointer-events: none;
+  animation: scanlines 0.5s linear infinite;
+}
+
+@keyframes scanlines {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 4px;
+  }
+}
+
+.bios-header {
+  color: #ffffff !important;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.bios-instruction {
+  color: #cccccc;
+  font-size: 0.9em;
+  margin-bottom: 12px;
+}
+
+.hardware {
+  color: #bbbbbb;
+}
+
+.help-hint {
+  color: #aaaaaa;
+  font-style: italic;
+  margin-top: 10px;
+}
+
+.boot-sequence {
+  background-color: #001100;
+  padding: 15px;
+  border-radius: 5px;
+  border: 1px solid #003300;
+  font-family: "Courier New", monospace;
+  text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+}
+
+.easter-egg-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #001144;
+  border: 2px solid #3333ff;
+  box-shadow: 0 0 15px rgba(0, 100, 255, 0.7);
+  padding: 20px;
+  z-index: 1000;
+  text-align: center;
+  font-family: "Courier New", monospace;
+  animation: popIn 0.3s ease-out forwards;
+  max-width: 90%;
+  width: 400px;
+}
+
+.easter-egg-content {
+  color: #ffffff;
+}
+
+.easter-egg-content h2 {
+  color: #00aaff;
+  margin-bottom: 15px;
+}
+
+.easter-egg-signature {
+  font-style: italic;
+  text-align: right;
+  color: #aaaaff;
+  margin-top: 20px;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -60%);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.warning-message {
+  color: #ff9900;
+  font-weight: bold;
+}
+
+.output-line.user-info {
+  color: #00ffcc;
+  font-weight: bold;
+  text-shadow: 0 0 5px rgba(0, 255, 204, 0.5);
+  padding-left: 4px;
+}
+
+.output-line.user-info-heading {
+  color: #ffcc00;
+  font-weight: bold;
+  text-shadow: 0 0 5px rgba(255, 204, 0, 0.5);
+  margin-top: 8px;
+  padding-left: 4px;
+  border-top: 1px dashed rgba(255, 204, 0, 0.5);
+  padding-top: 4px;
+}
+
+.output-line.user-location {
+  color: #ff66cc;
+  font-weight: bold;
+  text-shadow: 0 0 5px rgba(255, 102, 204, 0.5);
+  padding-left: 4px;
+}
+
+.prompt-text {
+  color: var(--prompt-color);
+  font-weight: bold;
+  margin-right: -2px;
+}
+
+.output-line.command-line {
+  color: var(--text-color);
+}
+
+.output-line.command {
+  color: var(--prompt-color);
+  font-weight: bold;
+}
